@@ -1,0 +1,117 @@
+/* ─── Button ──────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 150ms ease;
+  white-space: nowrap;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-sm  { font-size: 12px; padding: 5px 12px; }
+.btn-md  { font-size: 13px; padding: 8px 16px; }
+.btn-lg  { font-size: 14px; padding: 10px 22px; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); box-shadow: 0 0 16px var(--accent-glow); }
+.btn-ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+.btn-ghost:hover:not(:disabled) { background: var(--bg-elevated); border-color: var(--border-strong); }
+.btn-danger { background: var(--danger-subtle); color: var(--danger); border: 1px solid rgba(239,68,68,.2); }
+.btn-danger:hover:not(:disabled) { background: rgba(239,68,68,.2); }
+.btn-success { background: var(--success-subtle); color: var(--success); border: 1px solid rgba(16,185,129,.2); }
+.btn-success:hover:not(:disabled) { background: rgba(16,185,129,.22); }
+.btn-spinner {
+  width: 14px; height: 14px; border: 2px solid transparent;
+  border-top-color: currentColor; border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+/* ─── Badge ───────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center;
+  font-size: 11px; font-weight: 500;
+  padding: 2px 8px; border-radius: 99px;
+  border: 1px solid transparent;
+}
+.badge-default { background: var(--bg-elevated); color: var(--text-secondary); border-color: var(--border); }
+.badge-success { background: var(--success-subtle); color: var(--success); }
+.badge-warning { background: var(--warning-subtle); color: var(--warning); }
+.badge-danger  { background: var(--danger-subtle);  color: var(--danger); }
+.badge-accent  { background: var(--accent-subtle);  color: var(--accent); }
+.badge-outline { background: transparent; color: var(--text-muted); border-color: var(--border-strong); }
+
+/* ─── ScoreBadge ──────────────────────────────────────────────────── */
+.score-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 46px; padding: 3px 10px;
+  font-size: 12px; font-weight: 700; border-radius: 99px;
+}
+.score-high { background: var(--success-subtle); color: var(--success); }
+.score-mid  { background: var(--warning-subtle); color: var(--warning); }
+.score-low  { background: var(--danger-subtle);  color: var(--danger); }
+.score-none { background: var(--bg-elevated); color: var(--text-muted); }
+
+/* ─── Card ────────────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.card-hoverable {
+  cursor: pointer;
+  transition: border-color 150ms, box-shadow 150ms, transform 150ms;
+}
+.card-hoverable:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+/* ─── Input ───────────────────────────────────────────────────────── */
+.input-group { display: flex; flex-direction: column; gap: 6px; }
+.input-label { font-size: 12px; font-weight: 500; color: var(--text-muted); letter-spacing: .3px; }
+.input {
+  background: var(--bg-elevated); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 8px 12px; font-size: 13px; outline: none; width: 100%;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.input-error { border-color: var(--danger) !important; }
+.input-hint-error { font-size: 11px; color: var(--danger); }
+.textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+
+/* ─── Tag Input ───────────────────────────────────────────────────── */
+.tag-input {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 6px 10px; transition: border-color 150ms;
+  min-height: 40px; align-items: center;
+}
+.tag-input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--accent-subtle); color: var(--accent);
+  font-size: 12px; padding: 2px 8px; border-radius: 99px;
+}
+.tag button {
+  background: none; border: none; color: inherit; font-size: 14px;
+  line-height: 1; padding: 0; cursor: pointer; opacity: 0.7;
+}
+.tag button:hover { opacity: 1; }
+.tag-input-field {
+  background: none; border: none; outline: none; color: var(--text-primary);
+  font-size: 13px; flex: 1; min-width: 80px;
+}
+
+/* ─── Empty State ─────────────────────────────────────────────────── */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 48px 24px; gap: 10px; text-align: center; color: var(--text-muted);
+}
+.empty-state-icon { font-size: 32px; margin-bottom: 4px; opacity: 0.5; }
+.empty-state-title { font-size: 15px; font-weight: 500; color: var(--text-secondary); }
+.empty-state-desc { font-size: 13px; line-height: 1.6; }

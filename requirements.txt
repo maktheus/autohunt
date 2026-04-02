@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+sqlmodel
+playwright
+ollama
+pydantic-settings
+apscheduler
+httpx
+jinja2
+reportlab
+pyyaml
+python-multipart
+aiosqlite
+pyperclip

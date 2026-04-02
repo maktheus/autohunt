@@ -19,7 +19,7 @@ else
 fi
 
 # Run backend in background
-uvicorn autohunt.main:app --host 0.0.0.0 --port 8000 --reload &
+uvicorn autohunt.main:app --host 0.0.0.0 --port 8001 --reload &
 BACKEND_PID=$!
 
 # 2. Start Frontend
@@ -30,12 +30,12 @@ if [ ! -d "node_modules" ]; then
 fi
 
 # Run frontend in background
-npm run dev &
+VITE_API_BASE_URL="http://localhost:8001/api/v1" npm run dev &
 FRONTEND_PID=$!
 
 echo ""
 echo "✅ AutoHunt is running!"
-echo "   - Backend API: http://localhost:8000/docs"
+echo "   - Backend API: http://localhost:8001/docs"
 echo "   - Frontend UI: http://localhost:5173"
 echo ""
 echo "Press Ctrl+C to stop both services."

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
-import { prefillApi, api } from '../api/client';
+import { prefillApi } from '../api/client';
 import { Button, Spinner, Badge, Input, EmptyState } from '../components/ui';
 import { 
   FileText, 
@@ -28,7 +28,7 @@ export function PrefillEditor() {
 
   const { data: draftQuery, isLoading } = useQuery({
     queryKey: ['draft', draftId],
-    queryFn: () => api.get(`/prefill/${draftId}`),
+    queryFn: () => prefillApi.get(draftId!),
     enabled: !!draftId,
   });
 
@@ -179,7 +179,16 @@ export function PrefillEditor() {
           Portal detectado: <Badge variant="outline" className="ml-2 uppercase">{localDraft.portal_detected}</Badge>
         </div>
         <div className="flex items-center gap-4">
-          <Button variant="ghost" onClick={() => updateMutation.mutate(localDraft)}>
+          <Button
+            variant="ghost"
+            onClick={() =>
+              updateMutation.mutate({
+                cv_text: localDraft.cv_text,
+                cover_letter: localDraft.cover_letter,
+                form_fields: localDraft.form_fields,
+              })
+            }
+          >
             <Save size={16} /> Salvar Manualmente
           </Button>
           <Button 

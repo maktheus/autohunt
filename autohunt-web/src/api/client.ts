@@ -1,7 +1,10 @@
 import axios from 'axios';
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL?.trim() || 'http://localhost:8001/api/v1';
+
 export const api = axios.create({
-  baseURL: 'http://localhost:8001/api/v1',
+  baseURL: API_BASE_URL,
   headers: { 'Content-Type': 'application/json' },
   timeout: 90_000, // LLM calls can take a while
 });
@@ -111,6 +114,7 @@ export const jobsApi = {
 };
 
 export const prefillApi = {
+  get: (id: string) => api.get<PrefillDraft>(`/prefill/${id}`),
   update: (id: string, data: Partial<Pick<PrefillDraft, 'cv_text' | 'cover_letter' | 'form_fields'>>) =>
     api.patch<PrefillDraft>(`/prefill/${id}`, data),
   confirm: (id: string) =>

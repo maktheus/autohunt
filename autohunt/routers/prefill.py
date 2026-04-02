@@ -41,6 +41,12 @@ def _check_draft(draft: PrefillDraft | None) -> PrefillDraft:
         raise HTTPException(409, detail={"detail": f"Draft already {draft.status}", "code": "DRAFT_CONFLICT"})
     return draft
 
+@router.get("/{draft_id}", response_model=PrefillDraftRead)
+def get_draft(draft_id: str, session: Session = Depends(get_session)):
+    draft = session.get(PrefillDraft, draft_id)
+    _check_draft(draft)
+    return _draft_to_read(draft)
+
 
 @router.patch("/{draft_id}", response_model=PrefillDraftRead)
 def update_draft(
